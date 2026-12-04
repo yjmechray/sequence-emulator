@@ -1,4 +1,4 @@
-<!-- Created by Ray from Global U Class, AI Convergence Mechanical Engineering 2nd Year 1st Sem -->
+<!-- Created by YJU_Mech_RAY for the Greater Glory and Honor to GOD!!! -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -122,34 +122,77 @@
       .sidebar-content { width: 100%; } .sidebar.collapsed { width: 100%; max-height: 0; border-bottom: none; opacity: 0; }
       .board-container { padding: 0.5rem; } header { align-items: flex-start; } .controls { width: 100%; justify-content: space-between; } select { flex: 1; }
     }
+
+    header { padding: 0.55rem 1rem; gap: 0.65rem; border-bottom: 1px solid var(--border); }
+    .title-area h1 { font-size: 1.1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.45rem; }
+    .maia-pill { font-size: 0.68rem; font-weight: 800; background: #dbeafe; color: #1d4ed8; padding: 0.15rem 0.5rem; border-radius: 999px; letter-spacing: 0.03em; }
+    .controls { gap: 0.45rem; }
+    button { padding: 0.42rem 0.78rem; font-size: 0.82rem; border-radius: 0.5rem; }
+    select { padding: 0.42rem 0.75rem; font-size: 0.86rem; max-width: 100%; animation: none; box-shadow: 0 1px 3px rgba(37,99,235,0.15); }
+    .breaker-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 800; border-width: 2px; }
+    .breaker-btn.off { background: #f8fafc; color: #334155; border-color: #94a3b8; }
+    .breaker-btn.on { background: #dcfce7; color: #166534; border-color: #16a34a; box-shadow: 0 0 12px rgba(22, 163, 74, 0.35); }
+    .breaker-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+    .breaker-btn.on .breaker-dot { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+    @keyframes breakerNudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.45); } }
+    .breaker-nudge { animation: breakerNudge 0.45s ease 2 !important; }
+
+    .status-bar { font-size: 0.82rem; font-weight: 600; padding: 0.42rem 0.9rem; }
+    .status-bar.safe-off { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .status-bar.live-on { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+    .module-title { font-size: 0.64rem; padding: 0.1rem 0.45rem; margin-bottom: 0.28rem; line-height: 1.15; white-space: nowrap; }
+    .kr-sub { font-size: 0.56rem; font-weight: 700; color: #e2e8f0; opacity: 0.95; margin-left: 2px; }
+
+    .sidebar-content { overflow-x: hidden; }
+    .diagram-container { position: relative; overflow-x: hidden; }
+    .expand-diag-btn { width: 100%; margin-top: 0.45rem; padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 700; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.4rem; }
+    .expand-diag-btn:hover { background: #dbeafe; }
+
+    .zoom-bar { position: fixed; right: 16px; bottom: 16px; z-index: 45; display: inline-flex; align-items: center; gap: 4px; background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 5px 7px; border-radius: 999px; box-shadow: 0 8px 20px rgba(15,23,42,0.28); backdrop-filter: blur(6px); }
+    .zoom-bar button { background: transparent; color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); padding: 3px 9px; font-size: 0.75rem; font-weight: 700; border-radius: 999px; box-shadow: none; }
+    .zoom-bar button:hover { background: rgba(255,255,255,0.15); transform: none; }
+    .zoom-pct { font-size: 0.72rem; font-weight: 700; min-width: 42px; text-align: center; color: #cbd5e1; }
+
+    .diag-modal { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); }
+    .diag-modal.open { display: flex; }
+    .diag-modal-card { background: #ffffff; border-radius: 14px; max-width: 960px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+    .diag-modal-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }
+    .diag-modal-head h3 { margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; }
+    .diag-modal-body { padding: 16px; overflow: auto; display: flex; align-items: center; justify-content: center; background: #ffffff; }
+    .diag-modal-body svg { width: 100%; height: auto; max-height: 75vh; display: block !important; }
+
   </style>
 </head>
 <body>
 
   <header>
     <div class="title-area">
-      <h1>Sequence Control Emulator</h1>
-      <p>Interactive electrical logic training board</p>
-      <p style="font-size: 0.75rem; color: var(--primary); margin-top: 0.3rem; font-weight: 600;">By AI Convergence Mechanical Engineering, Global U Class</p>
+      <h1>Sequence Control Lab <span class="maia-pill">🤖 MAIA · 시퀀스 제어</span></h1>
+      <p>Wire safely with Power OFF (배선 모드), then flip Power ON (전원 투입) to test!</p>
     </div>
     <div class="controls">
-      <select id="lesson-select">
-        <option value="latch_basic">1. Basic Latch Circuit</option>
-        <option value="latch_stop">2. Latch Circuit w/ Stop</option>
-        <option value="mc_latch">3. MC Latch Circuit</option>
-        <option value="interlock">4. Interlock Circuit</option>
-        <option value="a_contact">5. a-contact Circuit</option>
-        <option value="b_contact">6. b-contact Circuit</option>
-        <option value="c_contact">7. c-contact Circuit</option>
-        <option value="and_circuit">8. Series AND Circuit</option>
-        <option value="or_circuit">9. Parallel OR Circuit</option>
-        <option value="motor_circuit">10. Motor Control Circuit</option>
-        <option value="motor_fwd_rev">11. Motor FWD/REV Control</option>
-        <option value="star_delta">12. Y-Δ Motor Starting Circuit</option>
-        <option value="timer_circuit">13. Timer Circuit</option>
+      <select id="lesson-select" aria-label="Select sequence circuit">
+        <option value="latch_basic">1. Basic Latch (자기유지 기본)</option>
+        <option value="latch_stop">2. Latch w/ Stop (정지 우선 자기유지)</option>
+        <option value="mc_latch">3. MC Latch (전자접촉기 자기유지)</option>
+        <option value="interlock">4. Interlock (인터록 회로)</option>
+        <option value="a_contact">5. a-contact (a접점 · 상시개방 NO)</option>
+        <option value="b_contact">6. b-contact (b접점 · 상시폐쇄 NC)</option>
+        <option value="c_contact">7. c-contact (c접점 · 전환접점)</option>
+        <option value="and_circuit">8. Series AND (직렬 AND 회로)</option>
+        <option value="or_circuit">9. Parallel OR (병렬 OR 회로)</option>
+        <option value="motor_circuit">10. Motor Control (전동기 기동·정지)</option>
+        <option value="motor_fwd_rev">11. Motor FWD/REV (정역 운전 회로)</option>
+        <option value="star_delta">12. Y-Δ Starting (Y-Δ 기동 회로)</option>
+        <option value="timer_circuit">13. Timer Circuit (타이머 순시·한시)</option>
       </select>
+      <button id="power-breaker-btn" class="breaker-btn off" onclick="togglePowerBreaker()" title="Main Power Breaker (주전원 차단기)">
+        <span class="breaker-dot"></span>
+        <span id="power-breaker-lbl">⚡ Power: OFF (배선)</span>
+      </button>
       <button onclick="toggleSidebar()" id="sidebar-toggle-btn">Hide Sidebar</button>
-      <button class="warning" onclick="undoWire()">Undo Wire</button>
+      <button class="warning" onclick="undoWire()">Undo</button>
       <button class="danger" onclick="clearWires()">Clear</button>
       <button class="success" onclick="showHint()">Hint</button>
       <button class="primary" onclick="loadLessonTarget()">Load Target</button>
@@ -163,8 +206,8 @@
   <div class="workspace">
     <div class="sidebar" id="sidebar">
       <div class="sidebar-content">
-        <details class="collapsible-panel">
-          <summary>Schematic Diagram</summary>
+        <details class="collapsible-panel" open>
+          <summary>Schematic Diagram (시퀀스 도면)</summary>
           <div id="diagram-container" class="diagram-container">
             <!-- 1. Basic Latch -->
             <svg id="diag_latch_basic" class="active" viewBox="0 0 200 180">
@@ -421,25 +464,26 @@
               <circle cx="630" cy="345" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="620" y="350" class="dt bold" style="fill: #dc2626;">RL</text><circle cx="630" cy="380" r="3" fill="#1e293b" />
             </svg>
 
-            <!-- 13. Timer Circuit -->
-            <svg id="diag_timer_circuit" viewBox="0 0 400 250">
-              <path class="dw" d="M 30 30 H 60 M 90 30 H 350 M 30 220 H 350 M 60 30 V 25 M 90 30 V 25 M 60 25 H 90 M 75 25 V 15 H 65 M 120 30 V 45 M 130 45 V 75 M 130 60 H 140 M 120 75 V 165 M 120 195 V 220 M 180 30 V 45 M 190 45 V 75 M 180 75 V 95 H 120 M 240 30 V 45 M 243 45 V 75 M 240 75 V 165 M 240 195 V 220 M 300 30 V 45 M 310 45 V 75 M 310 60 H 320 M 300 75 V 165 M 300 195 V 220" />
-              <text x="10" y="36" class="dt bold" style="font-size: 20px;">R</text><text x="10" y="226" class="dt bold" style="font-size: 20px;">T</text>
+            <!-- 13. Timer Circuit (spaced cleanly) -->
+            <svg id="diag_timer_circuit" viewBox="0 0 490 250">
+              <path class="dw" d="M 30 30 H 60 M 90 30 H 440 M 30 220 H 440 M 60 30 V 25 M 90 30 V 25 M 60 25 H 90 M 75 25 V 15 H 65 M 115 30 V 45 M 125 45 V 75 M 125 60 H 135 M 115 75 V 165 M 115 195 V 220 M 195 30 V 45 M 205 45 V 75 M 195 75 V 95 H 115 M 295 30 V 45 M 298 45 V 75 M 295 75 V 165 M 295 195 V 220 M 395 30 V 45 M 405 45 V 75 M 405 60 H 415 M 395 75 V 165 M 395 195 V 220" />
+              <text x="8" y="36" class="dt bold">R</text><text x="8" y="226" class="dt bold">T</text>
               <circle cx="30" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="220" r="3" fill="white" stroke="#1e293b" stroke-width="2"/>
-              <circle cx="60" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="90" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="65" y="12" class="dt bold" style="font-size: 16px;">PB2</text>
-              <circle cx="120" cy="30" r="3" fill="#1e293b"/><circle cx="120" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="120" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="145" y="65" class="dt bold" style="font-size: 18px;">PB1</text>
-              <circle cx="120" cy="95" r="3" fill="#1e293b"/><circle cx="120" cy="180" r="15" class="dw" /><text x="115" y="186" class="dt bold" style="font-size: 16px;">T</text><circle cx="120" cy="220" r="3" fill="#1e293b"/>
-              <circle cx="180" cy="30" r="3" fill="#1e293b"/><circle cx="180" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="180" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="195" y="65" class="dt bold" style="font-size: 16px;">T-a(inst)</text>
-              <circle cx="240" cy="30" r="3" fill="#1e293b"/><circle cx="240" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="240" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="250" y="65" class="dt bold" style="font-size: 16px;">T-b(delay)</text>
-              <circle cx="240" cy="180" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="233" y="186" class="dt bold" style="fill: #dc2626; font-size: 16px;">L1</text><circle cx="240" cy="220" r="3" fill="#1e293b"/>
-              <circle cx="300" cy="30" r="3" fill="#1e293b"/><circle cx="300" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="300" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="325" y="65" class="dt bold" style="font-size: 16px;">T-a(delay)</text>
-              <circle cx="300" cy="180" r="15" fill="none" stroke="#eab308" stroke-width="2" /><text x="293" y="186" class="dt bold" style="fill: #eab308; font-size: 16px;">L2</text><circle cx="300" cy="220" r="3" fill="#1e293b"/>
+              <circle cx="60" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="90" cy="30" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="63" y="12" class="dt bold" style="font-size: 13px;">PB2</text>
+              <circle cx="115" cy="30" r="3" fill="#1e293b"/><circle cx="115" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="115" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="140" y="65" class="dt bold" style="font-size: 13px;">PB1</text>
+              <circle cx="115" cy="95" r="3" fill="#1e293b"/><circle cx="115" cy="180" r="15" class="dw" /><text x="110" y="185" class="dt bold" style="font-size: 14px;">T</text><circle cx="115" cy="220" r="3" fill="#1e293b"/>
+              <circle cx="195" cy="30" r="3" fill="#1e293b"/><circle cx="195" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="195" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="210" y="64" class="dt bold" style="font-size: 12.5px;">T-a(순시)</text>
+              <circle cx="295" cy="30" r="3" fill="#1e293b"/><circle cx="295" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="295" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="305" y="64" class="dt bold" style="font-size: 12.5px;">T-b(한시)</text>
+              <circle cx="295" cy="180" r="15" fill="none" stroke="#dc2626" stroke-width="2" /><text x="285" y="185" class="dt bold" style="fill: #dc2626; font-size: 13px;">RL</text><circle cx="295" cy="220" r="3" fill="#1e293b"/>
+              <circle cx="395" cy="30" r="3" fill="#1e293b"/><circle cx="395" cy="45" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><circle cx="395" cy="75" r="3" fill="white" stroke="#1e293b" stroke-width="2"/><text x="418" y="64" class="dt bold" style="font-size: 12.5px;">T-a(한시)</text>
+              <circle cx="395" cy="180" r="15" fill="none" stroke="#eab308" stroke-width="2" /><text x="385" y="185" class="dt bold" style="fill: #eab308; font-size: 13px;">YL</text><circle cx="395" cy="220" r="3" fill="#1e293b"/>
             </svg>
+            <button type="button" class="expand-diag-btn" onclick="openDiagramModal()">🔍 Expand Schematic (시퀀스 도면 크게 보기)</button>
           </div>
         </details>
 
         <details class="collapsible-panel" open>
-          <summary>Connections</summary>
+          <summary>Connections (배선 목록)</summary>
           <div id="wire-container" class="wire-list-compact">
             <div style="font-size: 0.75rem; color: #64748b; padding: 0.25rem;">No connections.</div>
           </div>
@@ -454,6 +498,25 @@
           <path id="temp-wire" class="wire-temp" d="" />
         </svg>
       </div>
+    </div>
+  </div>
+
+  <!-- Floating Board Zoom Controls -->
+  <div class="zoom-bar" aria-label="Board zoom controls">
+    <button type="button" onclick="fitBoardToScreen()" title="Fit entire board to screen">Fit</button>
+    <button type="button" onclick="stepZoom(-0.15)" title="Zoom out">&minus;</button>
+    <span class="zoom-pct" id="zoom-pct-lbl" onclick="setZoom(1)" style="cursor:pointer;" title="Reset to 100%">100%</span>
+    <button type="button" onclick="stepZoom(0.15)" title="Zoom in">+</button>
+  </div>
+
+  <!-- Fullscreen Schematic Modal -->
+  <div class="diag-modal" id="diag-modal" onclick="if(event.target===this)closeDiagramModal()">
+    <div class="diag-modal-card">
+      <div class="diag-modal-head">
+        <h3 id="diag-modal-title">Schematic Diagram (시퀀스 회로도)</h3>
+        <button type="button" onclick="closeDiagramModal()">✕ Close</button>
+      </div>
+      <div class="diag-modal-body" id="diag-modal-body"></div>
     </div>
   </div>
 
@@ -479,8 +542,9 @@
       pb1: false, pb2: false, pb3: false,
       x1: false, x2: false, rl: false, gl: false, yl: false, wl: false,
       mc1: false, mc2: false, mc3: false, t1_coil: false, t1_delay_active: false, 
-      thrTripped: false, motorDirection: 'none', shortedNodes: new Set()
+      thrTripped: false, motorDirection: 'none', shortedNodes: new Set(), powerOn: false
     };
+    let pendingLoadTimers = [];
     window.timerTimeout = null;
 
     const wireColors = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#4f46e5', '#db2777'];
@@ -604,7 +668,7 @@
 
     function buildHardware() {
       // Row 1
-      createModule('power', 25, 20, 80, 130, 'Ctrl Pow', `
+      createModule('power', 25, 20, 80, 130, 'Ctrl Pow <span class="kr-sub">제어전원</span>', `
         <div class="grid-row" style="margin-top:10px;">
           <div class="grid-col"><div class="terminal term-red" id="pow_R"></div><div class="symbol">R</div></div>
           <div class="grid-col"><div class="terminal term-red" id="pow_T"></div><div class="symbol">T</div></div>
@@ -614,12 +678,12 @@
       const pbXPositions = [125, 215, 305];
       pbXPositions.forEach((pbX, i) => {
         const pbNum = i + 1;
-        createModule(`pb${pbNum}_mod`, pbX, 20, 80, 130, `PB${pbNum}`, `
+        createModule(`pb${pbNum}_mod`, pbX, 20, 80, 130, `PB${pbNum} <span class="kr-sub">버튼</span>`, `
           <div class="grid-col">
             <div class="pb-actuator" id="btn_pb${pbNum}" onmousedown="pressPB('pb${pbNum}', true)" onmouseup="pressPB('pb${pbNum}', false)" onmouseleave="pressPB('pb${pbNum}', false)" ontouchstart="pressPB('pb${pbNum}', true)" ontouchend="pressPB('pb${pbNum}', false)">PB${pbNum}</div>
             <div class="grid-row" style="gap:8px;">
-              <div class="grid-col"><div class="terminal term-yellow" id="pb${pbNum}_no_top"></div><div class="symbol">NO</div><div class="terminal term-yellow" id="pb${pbNum}_no_bot"></div></div>
-              <div class="grid-col"><div class="terminal term-blue" id="pb${pbNum}_nc_top"></div><div class="symbol">NC</div><div class="terminal term-blue" id="pb${pbNum}_nc_bot"></div></div>
+              <div class="grid-col"><div class="terminal term-yellow" id="pb${pbNum}_no_top"></div><div class="symbol">NO(a)</div><div class="terminal term-yellow" id="pb${pbNum}_no_bot"></div></div>
+              <div class="grid-col"><div class="terminal term-blue" id="pb${pbNum}_nc_top"></div><div class="symbol">NC(b)</div><div class="terminal term-blue" id="pb${pbNum}_nc_bot"></div></div>
             </div>
           </div>`);
       });
@@ -631,13 +695,13 @@
         { id: 'wl', color: 'white', name: 'WL', x: 645 }
       ];
       lamps.forEach(l => {
-        createModule(`lamp_${l.id}`, l.x, 20, 70, 130, l.name, `
+        createModule(`lamp_${l.id}`, l.x, 20, 70, 130, `${l.name} <span class="kr-sub">표시등</span>`, `
           <div class="lamp-dome lamp-${l.color}" id="dome_${l.id}"></div>
           <div class="grid-col"><div class="terminal term-red" id="lamp_${l.id}_top"></div><div class="terminal term-red" id="lamp_${l.id}_bot"></div></div>
         `);
       });
 
-      createModule('timer1_mod', 735, 20, 110, 150, 'Timer (T)', `
+      createModule('timer1_mod', 735, 20, 110, 150, 'Timer (T) <span class="kr-sub">타이머</span>', `
         <div class="timer-indicator" id="ind_t1"></div>
         <div class="grid-row" style="gap:8px;">
             <div class="grid-col"><div class="terminal term-red" id="t1_coil_top"></div><div class="symbol">A1</div><div class="terminal term-red" id="t1_coil_bot"></div></div>
@@ -650,7 +714,7 @@
         </div>
       `);
 
-      createModule('fuse_mod', 865, 20, 110, 130, 'Fuse', `
+      createModule('fuse_mod', 865, 20, 110, 130, 'Fuse <span class="kr-sub">퓨즈</span>', `
         <div class="grid-row" style="margin-top:15px; gap: 20px;">
           <div class="grid-col"><div class="terminal term-red" id="fuse_R_in"></div><div class="symbol">F1</div><div class="terminal term-red" id="fuse_R_out"></div></div>
           <div class="grid-col"><div class="terminal term-red" id="fuse_T_in"></div><div class="symbol">F2</div><div class="terminal term-red" id="fuse_T_out"></div></div>
@@ -661,14 +725,14 @@
       [1, 2].forEach((num, idx) => {
         let relayHTML = `<div class="relay-indicator" id="ind_x${num}"></div><div class="grid-row" style="gap:8px;">`;
         relayHTML += `<div class="grid-col"><div class="terminal term-red" id="x${num}_coil_top"></div><div class="symbol">R</div><div class="terminal term-red" id="x${num}_coil_bot"></div></div>`;
-        for(let i=1; i<=4; i++) relayHTML += `<div class="grid-col"><div class="terminal term-yellow" id="x${num}_no${i}_top"></div><div class="symbol">NO</div><div class="terminal term-yellow" id="x${num}_no${i}_bot"></div></div>`;
-        for(let i=1; i<=4; i++) relayHTML += `<div class="grid-col"><div class="terminal term-blue" id="x${num}_nc${i}_top"></div><div class="symbol">NC</div><div class="terminal term-blue" id="x${num}_nc${i}_bot"></div></div>`;
+        for(let i=1; i<=4; i++) relayHTML += `<div class="grid-col"><div class="terminal term-yellow" id="x${num}_no${i}_top"></div><div class="symbol">NO(a)</div><div class="terminal term-yellow" id="x${num}_no${i}_bot"></div></div>`;
+        for(let i=1; i<=4; i++) relayHTML += `<div class="grid-col"><div class="terminal term-blue" id="x${num}_nc${i}_top"></div><div class="symbol">NC(b)</div><div class="terminal term-blue" id="x${num}_nc${i}_bot"></div></div>`;
         relayHTML += '</div>';
-        createModule(`relay${num}`, 25 + (idx * 380), 190, 350, 150, `Relay (X${num})`, relayHTML);
+        createModule(`relay${num}`, 25 + (idx * 380), 190, 350, 150, `Relay (X${num}) <span class="kr-sub">릴레이 · 보조계전기</span>`, relayHTML);
       });
 
       // Row 3
-      createModule('main_power', 25, 360, 90, 100, '3-Ph Pow', `
+      createModule('main_power', 25, 360, 90, 100, '3-Ph <span class="kr-sub">3상전원</span>', `
         <div class="grid-row" style="margin-top:10px;">
           <div class="grid-col"><div class="terminal term-black" id="main_R"></div><div class="symbol">R</div></div>
           <div class="grid-col"><div class="terminal term-black" id="main_S"></div><div class="symbol">S</div></div>
@@ -710,11 +774,11 @@
           `);
       };
 
-      createMC('mc1', 'MC1 (MCM)', 125);
-      createMC('mc2', 'MC2 (MCD)', 360);
-      createMC('mc3', 'MC3 (MCY)', 595);
+      createMC('mc1', 'MC1 (MCM) <span class="kr-sub">전자접촉기</span>', 125);
+      createMC('mc2', 'MC2 (MCD) <span class="kr-sub">전자접촉기</span>', 360);
+      createMC('mc3', 'MC3 (MCY) <span class="kr-sub">전자접촉기</span>', 595);
 
-      createModule('thr1_mod', 835, 360, 220, 180, 'Overload (THR)', `
+      createModule('thr1_mod', 835, 360, 220, 180, 'THR <span class="kr-sub">열동형 과부하계전기</span>', `
         <button id="thr_trip_btn" class="thr-trip-btn" onclick="toggleTHRTrip()">NORMAL (Click to Trip)</button>
         <div class="grid-row" style="gap: 15px;">
             <div class="grid-col">
@@ -743,7 +807,7 @@
         </div>
       `);
 
-      createModule('motor_mod', 1070, 360, 170, 180, 'Motor (IM)', `
+      createModule('motor_mod', 1070, 360, 170, 180, 'Motor (IM) <span class="kr-sub">3상 유도전동기</span>', `
         <div class="grid-row" style="gap:4px; margin-top:5px;">
             <div class="grid-col"><div class="terminal term-black" id="mot_U"></div><div class="symbol">U</div></div>
             <div class="grid-col"><div class="terminal term-black" id="mot_V"></div><div class="symbol">V</div></div>
@@ -775,11 +839,7 @@
         if (e.ctrlKey) {
             e.preventDefault();
             const zoomAmount = e.deltaY > 0 ? 0.9 : 1.1;
-            currentZoom = Math.min(Math.max(0.4, currentZoom * zoomAmount), 3);
-            board.style.transform = `scale(${currentZoom})`;
-            board.style.marginBottom = `${680 * (currentZoom - 1)}px`;
-            board.style.marginRight = `${1350 * (currentZoom - 1)}px`;
-            renderWires();
+            setZoom(currentZoom * zoomAmount);
         }
     }, { passive: false });
 
@@ -797,17 +857,94 @@
         e.preventDefault();
         const currentDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
         const scaleChange = currentDistance / initialDistance;
-        currentZoom = Math.min(Math.max(0.4, initialZoom * scaleChange), 3);
-        board.style.transform = `scale(${currentZoom})`;
-        board.style.marginBottom = `${680 * (currentZoom - 1)}px`;
-        board.style.marginRight = `${1350 * (currentZoom - 1)}px`;
-        renderWires();
+        setZoom(initialZoom * scaleChange);
       }
     }, { passive: false });
 
     scrollContainer.addEventListener('touchend', (e) => { if (e.touches.length < 2) initialDistance = 0; });
     
     // --- INTERACTION & DRAWING ---
+
+    function setZoom(z) {
+      currentZoom = Math.min(Math.max(0.35, z), 2.5);
+      board.style.transform = `scale(${currentZoom})`;
+      board.style.marginBottom = `${680 * (currentZoom - 1)}px`;
+      board.style.marginRight = `${1350 * (currentZoom - 1)}px`;
+      const lbl = document.getElementById('zoom-pct-lbl');
+      if (lbl) lbl.textContent = Math.round(currentZoom * 100) + '%';
+      renderWires();
+    }
+
+    function stepZoom(delta) {
+      setZoom(Math.round((currentZoom + delta) * 20) / 20);
+    }
+
+    function fitBoardToScreen() {
+      const availW = Math.max(280, scrollContainer.clientWidth - 24);
+      const availH = Math.max(240, scrollContainer.clientHeight - 24);
+      const scale = Math.min(availW / 1360, availH / 690, 1);
+      setZoom(scale);
+      scrollContainer.scrollTop = 0;
+      scrollContainer.scrollLeft = 0;
+    }
+
+    function syncBreakerUI() {
+      const btn = document.getElementById('power-breaker-btn');
+      const lbl = document.getElementById('power-breaker-lbl');
+      if (!btn || !lbl) return;
+      btn.classList.toggle('on', state.powerOn);
+      btn.classList.toggle('off', !state.powerOn);
+      lbl.textContent = state.powerOn ? '⚡ Power: ON (통전 테스트)' : '⚡ Power: OFF (안전 배선)';
+    }
+
+    function togglePowerBreaker(forceState) {
+      if (selectedTerminal) {
+        selectedTerminal.classList.remove('selected');
+        selectedTerminal = null;
+        if (tempWire) tempWire.setAttribute('d', '');
+      }
+      state.powerOn = typeof forceState === 'boolean' ? forceState : !state.powerOn;
+      if (!state.powerOn) {
+        clearTimeout(window.timerTimeout);
+        state.t1_coil = false;
+        state.t1_delay_active = false;
+      }
+      syncBreakerUI();
+      evaluateCircuit();
+    }
+
+    function ensureSafeWiringPowerOff() {
+      if (state.powerOn) {
+        state.powerOn = false;
+        clearTimeout(window.timerTimeout);
+        state.t1_coil = false;
+        state.t1_delay_active = false;
+        syncBreakerUI();
+        evaluateCircuit();
+        return true;
+      }
+      return false;
+    }
+
+    function openDiagramModal() {
+      const activeSvg = document.querySelector('#diagram-container svg.active');
+      if (!activeSvg) return;
+      const modal = document.getElementById('diag-modal');
+      const body = document.getElementById('diag-modal-body');
+      const title = document.getElementById('diag-modal-title');
+      const selText = lessonSelect.options[lessonSelect.selectedIndex].text;
+      title.textContent = selText + ' — Schematic (시퀀스 회로도)';
+      body.innerHTML = '';
+      const clone = activeSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      body.appendChild(clone);
+      modal.classList.add('open');
+    }
+
+    function closeDiagramModal() {
+      document.getElementById('diag-modal').classList.remove('open');
+    }
+
     function toggleTHRTrip() {
         state.thrTripped = !state.thrTripped;
         const btn = document.getElementById('thr_trip_btn');
@@ -853,17 +990,33 @@
         handleMove(e);
     }, { passive: false });
 
-    function addWire(idA, idB) {
+    function addWire(idA, idB, silentSafety = false) {
+      const autoCut = !silentSafety && ensureSafeWiringPowerOff();
       if (wires.some(w => (w.a === idA && w.b === idB) || (w.a === idB && w.b === idA))) {
         updateStatus("Wire already exists between these terminals. (이미 연결되어 있습니다.)", true); return;
       }
       const color = wireColors[wires.length % wireColors.length];
-      wires.push({ a: idA, b: idB, id: `w_${Date.now()}`, color: color, highlighted: false });
+      wires.push({ a: idA, b: idB, id: `w_${Date.now()}_${Math.random().toString(36).slice(2,6)}`, color: color, highlighted: false });
       renderWires(); evaluateCircuit();
+      if (autoCut) {
+        updateStatus("⚡ Safety Interlock: Switched Power OFF automatically before wiring (활선 작업 방지 — 전원 자동 차단 후 배선됨).");
+      }
     }
 
-    function removeWire(id) { wires = wires.filter(w => w.id !== id); renderWires(); evaluateCircuit(); }
-    function clearWires() { wires = []; document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash')); renderWires(); evaluateCircuit(); updateStatus("All wires cleared. Ready to build. (초기화 완료.)"); }
+    function removeWire(id) { const autoCut = ensureSafeWiringPowerOff(); wires = wires.filter(w => w.id !== id); renderWires(); evaluateCircuit(); if (autoCut) updateStatus('⚡ Safety Interlock: Power switched OFF before removing wire (전원 차단 후 전선 제거됨).'); }
+    function clearWires() {
+      pendingLoadTimers.forEach(t => clearTimeout(t));
+      pendingLoadTimers = [];
+      clearTimeout(window.timerTimeout);
+      state.powerOn = false;
+      state.t1_coil = false;
+      state.t1_delay_active = false;
+      syncBreakerUI();
+      wires = [];
+      document.querySelectorAll('.hint-flash').forEach(el => el.classList.remove('hint-flash'));
+      renderWires(); evaluateCircuit();
+      updateStatus("🔧 Power OFF · Board cleared. Wire your circuit safely, then flip ⚡ Power ON to test! (배선 초기화 완료)");
+    }
     function undoWire() { if (wires.length > 0) { wires.pop(); renderWires(); evaluateCircuit(); updateStatus("Last wire removed. (마지막 전선 삭제.)"); } }
 
     function generatePCBPath(idA, x1, y1, idB, x2, y2, index = 0) {
@@ -960,6 +1113,13 @@
     function pressPB(id, isPressed) {
       state[id] = isPressed; const btn = document.getElementById(`btn_${id}`);
       if(isPressed) btn.classList.add('pressed'); else btn.classList.remove('pressed');
+      if (isPressed && !state.powerOn) {
+        const bBtn = document.getElementById('power-breaker-btn');
+        if (bBtn) { bBtn.classList.remove('breaker-nudge'); void bBtn.offsetWidth; bBtn.classList.add('breaker-nudge'); }
+        statusPanel.className = 'status-bar warning';
+        statusPanel.innerHTML = "🤖 MAIA Tip: Main Power is OFF (주전원 차단 상태)! Click <b>⚡ Power: OFF</b> in the top bar to energize and test.";
+        return;
+      }
       evaluateCircuit();
     }
 
@@ -1020,8 +1180,11 @@
         if (state.thrTripped) { addEdge('thr1_95', 'thr1_98'); } else { addEdge('thr1_95', 'thr1_96'); }
         addEdge('fuse_R_in', 'fuse_R_out'); addEdge('fuse_T_in', 'fuse_T_out');
 
-        let rNet = getConnected('pow_R'); let tNet = getConnected('pow_T');
-        let mRNet = getConnected('main_R'); let mTNet = getConnected('main_T'); let mSNet = getConnected('main_S');
+        let rNet = state.powerOn ? getConnected('pow_R') : new Set();
+        let tNet = state.powerOn ? getConnected('pow_T') : new Set();
+        let mRNet = state.powerOn ? getConnected('main_R') : new Set();
+        let mTNet = state.powerOn ? getConnected('main_T') : new Set();
+        let mSNet = state.powerOn ? getConnected('main_S') : new Set();
 
         if(mRNet.has('pow_R') || rNet.has('main_R')) { const merged = new Set([...rNet, ...mRNet]); rNet = merged; mRNet = merged; }
         if(mTNet.has('pow_T') || tNet.has('main_T')) { const merged = new Set([...tNet, ...mTNet]); tNet = merged; mTNet = merged; }
@@ -1093,10 +1256,15 @@
 
       // UI Visual Updates
       if (isShortCircuit) {
-        statusPanel.className = 'status-bar short'; statusPanel.innerHTML = "⚠️ SHORT CIRCUIT! Phase lines crossed. (단락 경고!)";
+        statusPanel.className = 'status-bar short'; statusPanel.innerHTML = "⚠️ SHORT CIRCUIT! Phase lines crossed — flip ⚡ Power OFF immediately! (단락 경고! 상간 합선 발생)";
+      } else if (!state.powerOn) {
+        statusPanel.className = 'status-bar safe-off';
+        statusPanel.innerHTML = wires.length === 0
+          ? "🔧 Safe Wiring Mode (전원 OFF): Click two terminals to connect wires, then flip ⚡ Power ON to test."
+          : `🔧 Safe Wiring Mode (전원 OFF · ${wires.length} wire${wires.length === 1 ? '' : 's'}): Continue wiring or flip <b>⚡ Power ON</b> to test!`;
       } else {
-        if(state.thrTripped) { statusPanel.className = 'status-bar warning'; statusPanel.innerHTML = "⚠️ THR TRIPPED! (과부하 차단!)"; } 
-        else { statusPanel.className = 'status-bar'; statusPanel.innerHTML = "Circuit ready. Press buttons. (정상. 버튼을 눌러 테스트하세요.)"; }
+        if(state.thrTripped) { statusPanel.className = 'status-bar warning'; statusPanel.innerHTML = "⚠️ THR TRIPPED! Thermal Overload Relay actuated — click THR to reset. (열동계전기 과부하 트립!)"; } 
+        else { statusPanel.className = 'status-bar live-on'; statusPanel.innerHTML = "⚡ LIVE POWER ON (통전 중): Press PB1 / PB2 / PB3 or trip THR to test your sequence!"; }
       }
 
       [1, 2].forEach(i => { const ind = document.getElementById(`ind_x${i}`); if(ind) { if(state[`x${i}`]) ind.classList.add('on'); else ind.classList.remove('on'); } });
@@ -1143,11 +1311,17 @@
 
     function loadLessonTarget() {
       clearWires();
-      let targetWires = lessons[document.getElementById('lesson-select').value];
-      if(!targetWires) targetWires = [];
-      if(targetWires.length === 0) return;
-      targetWires.forEach((w, i) => { setTimeout(() => { addWire(w.a, w.b); }, i * 50); });
-      updateStatus(`Loaded target layout. (정답을 불러왔습니다.)`);
+      let targetWires = lessons[document.getElementById('lesson-select').value] || [];
+      if (targetWires.length === 0) return;
+      targetWires.forEach((w, i) => {
+        const tid = setTimeout(() => {
+          addWire(w.a, w.b, true);
+          if (i === targetWires.length - 1) {
+            updateStatus("✅ Target circuit wired! Flip ⚡ Power: OFF -> ON in the top bar to energize and test. (정답 배선 완료 — 전원을 켜고 테스트하세요!)");
+          }
+        }, i * 25);
+        pendingLoadTimers.push(tid);
+      });
     }
 
     function updateStatus(msg, isError = false) {
@@ -1170,7 +1344,17 @@
 
     document.getElementById('diag_latch_basic').classList.add('active');
     buildHardware();
-    renderWires();
+    syncBreakerUI();
+    if (window.innerWidth < 1150) {
+      if (window.innerWidth < 768) {
+        document.getElementById('sidebar').classList.add('collapsed');
+        document.getElementById('sidebar-toggle-btn').innerText = 'Show Sidebar (도면 보기)';
+      }
+      setTimeout(fitBoardToScreen, 60);
+    } else {
+      renderWires();
+      evaluateCircuit();
+    }
   </script>
 </body>
 </html>
